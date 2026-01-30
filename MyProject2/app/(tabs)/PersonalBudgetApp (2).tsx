@@ -1,5 +1,8 @@
+
 import React, { useEffect, useState } from 'react';
-import { Button, FlatList, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Button, FlatList, StyleSheet, TextInput } from 'react-native';
+import { ThemedView } from '../../components/themed-view';
+import { ThemedText } from '../../components/themed-text';
 
 interface Expense {
   id: number;
@@ -46,28 +49,30 @@ const PersonalBudgetApp = () => {
   };
 
   const renderExpense = ({ item }: { item: Expense }) => (
-    <View style={styles.expenseItem}>
-      <Text style={styles.expenseDesc}>{item.desc}</Text>
-      <Text style={styles.expenseAmount}>₦{item.amount.toFixed(2)}</Text>
-    </View>
+    <ThemedView style={styles.expenseItem}>
+      <ThemedText style={styles.expenseDesc}>{item.desc}</ThemedText>
+      <ThemedText type="defaultSemiBold" style={styles.expenseAmount}>₦{item.amount.toFixed(2)}</ThemedText>
+    </ThemedView>
   );
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Personal Budget App</Text>
+    <ThemedView style={styles.container}>
+      <ThemedText type="title" style={styles.title}>Personal Budget App</ThemedText>
       <TextInput
         style={styles.input}
         placeholder="Enter monthly income"
         keyboardType="numeric"
         value={income.toString()}
         onChangeText={(text) => setIncome(parseFloat(text) || 0)}
+        placeholderTextColor="#888"
       />
-      <Text style={styles.balance}>Balance: ₦{balance.toFixed(2)}</Text>
+      <ThemedText type="defaultSemiBold" style={styles.balance}>Balance: ₦{balance.toFixed(2)}</ThemedText>
       <TextInput
         style={styles.input}
         placeholder="Expense description"
         value={description}
         onChangeText={setDescription}
+        placeholderTextColor="#888"
       />
       <TextInput
         style={styles.input}
@@ -75,18 +80,19 @@ const PersonalBudgetApp = () => {
         keyboardType="numeric"
         value={amount}
         onChangeText={setAmount}
+        placeholderTextColor="#888"
       />
-      <View style={styles.buttonRow}>
+      <ThemedView style={styles.buttonRow}>
         <Button title="Add Expense" onPress={addExpense} />
         <Button title="Fetch Transactions" onPress={fetchBankTransactions} />
-      </View>
+      </ThemedView>
       <FlatList
         data={expenses}
         keyExtractor={(item) => item.id.toString()}
         renderItem={renderExpense}
         style={styles.expenseList}
       />
-    </View>
+    </ThemedView>
   );
 };
 
@@ -94,7 +100,6 @@ const styles = StyleSheet.create({
   container: {
     padding: 24,
     marginHorizontal: 20,
-    backgroundColor: '#fff',
     borderRadius: 16,
     elevation: 4,
     shadowColor: '#000',
@@ -108,23 +113,21 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     marginBottom: 16,
     textAlign: 'center',
-    color: '#1a4d2e',
   },
   input: {
     height: 48,
-    borderColor: '#b0b0b0',
+    borderColor: '#444',
     borderWidth: 1.5,
     borderRadius: 8,
     paddingHorizontal: 14,
     fontSize: 17,
     marginBottom: 12,
-    backgroundColor: '#fafbfc',
+    backgroundColor: 'rgba(255,255,255,0.07)',
+    color: undefined, // will inherit from theme
   },
   balance: {
     fontSize: 20,
     fontWeight: 'bold',
-    color: '#1a4d2e',
-    backgroundColor: '#e6f7ef',
     padding: 10,
     borderRadius: 8,
     marginBottom: 16,

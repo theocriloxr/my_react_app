@@ -1,15 +1,12 @@
+
 import React, { useState } from "react";
-import {
-  ScrollView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from "react-native";
+import { ScrollView, StyleSheet, TouchableOpacity } from "react-native";
 import Calculator from "./Calculator";
 import NewsAggregator from "./NewsAggregator";
 import PersonalBudgetApp from "./PersonalBudgetApp";
 import SimpleTextEditor from "./SimpleTextEditor";
+import { ThemedView } from "../../components/themed-view";
+import { ThemedText } from "../../components/themed-text";
 
 type ProjectName = "home" | "calculator" | "news" | "budget" | "editor";
 
@@ -29,44 +26,43 @@ export default function App() {
     if (project) {
       const Component = project.component;
       return (
-        <View style={styles.projectContainer}>
+        <ThemedView style={styles.projectContainer}>
           <TouchableOpacity
             style={styles.backButton}
             onPress={() => setCurrentProject("home")}
           >
-            <Text style={styles.backButtonText}>← Back to Home</Text>
+            <ThemedText type="defaultSemiBold" style={styles.backButtonText}>← Back to Home</ThemedText>
           </TouchableOpacity>
           <Component />
-        </View>
+        </ThemedView>
       );
     }
 
     // Home screen
     return (
       <ScrollView style={styles.homeScreen}>
-        <Text style={styles.title}>Temi's Projects</Text>
-        <View style={styles.buttonGrid}>
+        <ThemedText type="title" style={styles.title}>Temi's Projects</ThemedText>
+        <ThemedView style={styles.buttonGrid}>
           {projects.map((project) => (
             <TouchableOpacity
               key={project.name}
               style={styles.projectButton}
               onPress={() => setCurrentProject(project.name as ProjectName)}
             >
-              <Text style={styles.projectButtonText}>{project.label}</Text>
+              <ThemedText type="defaultSemiBold" style={styles.projectButtonText}>{project.label}</ThemedText>
             </TouchableOpacity>
           ))}
-        </View>
+        </ThemedView>
       </ScrollView>
     );
   };
 
-  return <View style={styles.screen}>{renderContent()}</View>;
+  return <ThemedView style={styles.screen}>{renderContent()}</ThemedView>;
 }
 
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
-    backgroundColor: "#f5f5f5",
   },
   homeScreen: {
     flex: 1,
@@ -78,13 +74,12 @@ const styles = StyleSheet.create({
     marginBottom: 30,
     marginTop: 20,
     textAlign: "center",
-    color: "#333",
   },
   buttonGrid: {
     gap: 15,
   },
   projectButton: {
-    backgroundColor: "#007AFF",
+    backgroundColor: "#0a7ea4",
     padding: 20,
     borderRadius: 10,
     elevation: 5,
@@ -95,7 +90,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   projectButtonText: {
-    color: "#fff",
     fontSize: 18,
     fontWeight: "600",
   },
@@ -104,11 +98,10 @@ const styles = StyleSheet.create({
   },
   backButton: {
     padding: 15,
-    backgroundColor: "#007AFF",
+    backgroundColor: "#0a7ea4",
     alignItems: "center",
   },
   backButtonText: {
-    color: "#fff",
     fontSize: 16,
     fontWeight: "600",
   },
